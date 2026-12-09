@@ -9,7 +9,13 @@ import sys
 
 
 def commands(args):
-    common = ['--workspace']
+    if args.package:
+        scope = [item for pkg in args.package for item in ('--package', pkg)]
+        fmt_cmd = ['cargo', 'fmt', *scope, '--', '--check']
+    else:
+        scope = ['--workspace']
+        fmt_cmd = ['cargo', 'fmt', '--all', '--', '--check']
+    common = [*scope]
     if not args.unlocked:
         common.append('--locked')
     if args.offline:
@@ -23,7 +29,7 @@ def commands(args):
     if args.target:
         common += ['--target', args.target]
     result = [
-        ['cargo', 'fmt', '--all', '--', '--check'],
+        fmt_cmd,
         ['cargo', 'check', *common, '--all-targets'],
         ['cargo', 'clippy', *common, '--all-targets', '--', '-D', 'warnings'],
     ]
@@ -35,6 +41,7 @@ def commands(args):
 def parse(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project', default='.', help='Cargo workspace or member directory')
+    parser.add_argument('--package', '-p', action='append', default=[], help='Check specific workspace package(s) instead of --workspace')
     parser.add_argument('--mode', choices=['quick', 'full'], default='full')
     parser.add_argument('--offline', action='store_true', help='Pass --offline to build/test commands')
     parser.add_argument('--unlocked', action='store_true', help='Allow dependency resolution and lockfile updates')

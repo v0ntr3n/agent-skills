@@ -16,6 +16,11 @@
 
 Use existing tools first. These names are optional candidates, not mandatory dependencies. Check installed tool versions, platform, toolchain and CI constraints before using them. No bounded check, fuzz campaign, Miri run or test suite proves universal correctness.
 
+## Feature maps and statecharts
+
+- For CLIs, services, or multi-crate apps, maintain a compact feature/contract map (user-facing commands, endpoints, or public workflows mapped to entry points and expected observable invariants) so agents share exact vocabulary with maintainers instead of guessing.
+- When changing `enum` state machines, typestates, async lifecycles, or TLA+/Kani models, output a concise Mermaid `stateDiagram-v2` written in domain/user terms (not raw internal fields) showing legal transitions and rejected edges, alongside any shortest counterexample trace from a failing check.
+
 ## Property tests
 
 Assert the contract of the actual implementation, not the behavior of the standard library alone. For example, for a project-owned codec, generate valid values and check `decode(encode(value)) == value`; separately exercise malformed input, truncation and resource limits. For a cache, check capacity and the eviction policy. For financial logic, test conservation, overflow and rounding, not just happy paths. Keep counterexamples as regression tests.
