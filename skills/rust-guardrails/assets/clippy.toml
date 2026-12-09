@@ -1,0 +1,8 @@
+# Example only: validate keys and policy against the repository's toolchain.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+
+# Enable only if config access must use a dedicated project module.
+# disallowed-methods = [
+#   { path = "std::env::var", reason = "Read configuration through the config module" },
+# ]

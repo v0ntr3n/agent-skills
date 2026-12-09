@@ -10,6 +10,7 @@ Reusable, evidence-oriented skills for software engineering agents. Each skill p
 | Skill | Summary | Entry Point |
 | --- | --- | --- |
 | `blind-app-testing` | Independently evaluate running applications using isolated black-box sessions, hidden holdout cases, deterministic assertions, and blinded scoring. | [`SKILL.md`](skills/blind-app-testing/SKILL.md) |
+| `rust-guardrails` | Improve Rust code with compiler-enforced invariants, narrow APIs, Clippy policies, and evidence-driven verification. | [`SKILL.md`](skills/rust-guardrails/SKILL.md) |
 
 ## Installation
 
@@ -71,13 +72,21 @@ agent-skills/
 ├── LICENSE
 ├── README.md
 └── skills/
-    └── blind-app-testing/
+    ├── blind-app-testing/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── protocol.md
+    │   │   └── report-template.md
+    │   └── scripts/
+    │       └── validate_report.py
+    └── rust-guardrails/
         ├── SKILL.md
+        ├── README.md
+        ├── assets/
+        ├── evals/
         ├── references/
-        │   ├── protocol.md
-        │   └── report-template.md
         └── scripts/
-            └── validate_report.py
+            └── verify.py
 ```
 
 ## Scope and Non-Goals
